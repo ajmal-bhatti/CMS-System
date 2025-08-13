@@ -1,0 +1,36 @@
+<h1>Assign Course to Instructor</h1>
+
+<%= form_with model: @assign_course, local: true do |f| %>
+  <div>
+    <%= f.label :course_id, "Select Course" %><br>
+    <%= f.select :course_id, @courses.map { |c| [c.title, c.course_id] }, prompt: "Choose a course" %>
+  </div>
+
+ <div>
+  <%= f.label :batch_number, "Select Instructor" %><br>
+  <%= f.select :batch_number, 
+      @instructors.map { |i| ["#{i.first_name} #{i.last_name} (#{i.batch_number})", i.batch_number] }, 
+      prompt: "Choose an instructor" %>
+</div>
+
+
+  
+
+  <div>
+    <%= f.submit "Assign Course" %>
+  </div>
+<% end %>
+
+<script>
+  // Optional: Auto-fill batch number when instructor is selected
+  document.addEventListener("DOMContentLoaded", function() {
+    const instructorSelect = document.querySelector("#assign_course_instructor_batch");
+    const batchNumberField = document.querySelector("#assign_course_batch_number");
+
+    instructorSelect.addEventListener("change", function() {
+      const selectedInstructor = <%= raw @instructors.map { |i| {id: i.user_id, batch: i.batch_number} }.to_json %>;
+      const found = selectedInstructor.find(ins => ins.id == instructorSelect.value);
+      batchNumberField.value = found ? found.batch : "";
+    });
+  });
+</script>

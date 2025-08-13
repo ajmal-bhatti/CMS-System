@@ -1,5 +1,11 @@
 Rails.application.routes.draw do
+  get "assign_courses/index"
+  get "assign_courses/new"
+  get "assign_courses/create"
+  resources :instructor_infos
   resources :student_infos
+  resources :courses
+  resources :assign_courses, only: [ :index, :new, :create ]
   devise_for :users, controllers: { registrations: "users/registrations" }
 
   devise_scope :user do

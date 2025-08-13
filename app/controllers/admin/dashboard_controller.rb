@@ -1,6 +1,9 @@
 class Admin::DashboardController < ApplicationController
   before_action :authenticate_user!
   before_action :authorize_admin!
+def index
+  @section = params[:section]
+end
 
   def create
     @user = User.new(user_params)

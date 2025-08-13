@@ -10,7 +10,37 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_08_12_083303) do
+ActiveRecord::Schema[8.0].define(version: 2025_08_13_103643) do
+  create_table "assign_courses", force: :cascade do |t|
+    t.string "course_id"
+    t.string "batch_number"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "courses", force: :cascade do |t|
+    t.string "course_id"
+    t.string "title"
+    t.text "description"
+    t.string "semester"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "instructor_infos", force: :cascade do |t|
+    t.string "first_name"
+    t.string "last_name"
+    t.string "phone"
+    t.string "address"
+    t.string "department"
+    t.string "batch_number"
+    t.integer "user_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["batch_number"], name: "index_instructor_infos_on_batch_number", unique: true
+    t.index ["user_id"], name: "index_instructor_infos_on_user_id"
+  end
+
   create_table "posts", force: :cascade do |t|
     t.string "title"
     t.text "body"
@@ -44,5 +74,6 @@ ActiveRecord::Schema[8.0].define(version: 2025_08_12_083303) do
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
 
+  add_foreign_key "instructor_infos", "users"
   add_foreign_key "student_infos", "users"
 end

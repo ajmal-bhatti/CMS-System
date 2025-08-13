@@ -1,0 +1,23 @@
+<h1>Assigned Courses</h1>
+
+<table border="1">
+  <thead>
+    <tr>
+      <th>Course ID</th>
+      <th>Course Title</th>
+      <th>Instructor</th>
+      <th>Batch Number</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @assign_courses.each do |ac| %>
+      <tr>
+        <td><%= ac.course_id %></td>
+        <td><%= Course.find_by(course_id: ac.course_id)&.title %></td>
+        <td><%= ac.batch_number%></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<%= link_to "Assign New Course", new_assign_course_path %>

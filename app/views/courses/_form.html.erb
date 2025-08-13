@@ -1,0 +1,36 @@
+<%= form_with model: @course, local: true do |f| %>
+  <% if @course.errors.any? %>
+    <div id="error_explanation">
+      <h2><%= pluralize(@course.errors.count, "error") %> prohibited this course from being saved:</h2>
+      <ul>
+        <% @course.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= f.label :course_id %><span>_id</span><br>
+    <%= f.text_field :course_id %>
+  </div>
+
+  <div>
+    <%= f.label :title %><br>
+    <%= f.text_field :title %>
+  </div>
+
+  <div>
+    <%= f.label :description %><br>
+    <%= f.text_area :description %>
+  </div>
+
+  <div>
+    <%= f.label :semester %><br>
+    <%= f.text_field :semester %>
+  </div>
+
+  <div>
+    <%= f.submit %>
+  </div>
+<% end %>

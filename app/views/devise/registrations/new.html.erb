@@ -10,7 +10,7 @@
 
   <div class="mb-3">
     <%= f.label :role, class: "form-label" %>
-    <%= f.select :role, options_for_select([['Student', 'student'], ['Instructor', 'instructor'], ['Admin', 'admin']], resource.role), {}, class: "form-select", required: true %>
+    <%= f.select :role, options_for_select([['Student', 'student'], ['Instructor', 'instructor']], resource.role), {}, class: "form-select", required: true %>
   </div>
 
   <div class="mb-3">

@@ -1,0 +1,2 @@
+module AssignCoursesHelper
+end
