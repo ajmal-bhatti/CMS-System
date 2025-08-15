@@ -1,0 +1,27 @@
+<%= form_with(model: fee_paid) do |form| %>
+  <% if fee_paid.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(fee_paid.errors.count, "error") %> prohibited this fee_paid from being saved:</h2>
+
+      <ul>
+        <% fee_paid.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :semester_id, style: "display: block" %>
+    <%= form.text_field :semester_id %>
+  </div>
+
+  <div>
+    <%= form.label :registration_number, style: "display: block" %>
+    <%= form.text_field :registration_number %>
+  </div>
+
+  <div>
+    <%= form.submit %>
+  </div>
+<% end %>

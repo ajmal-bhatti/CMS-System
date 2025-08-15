@@ -1,36 +1,41 @@
-<h1>Assign Course to Instructor</h1>
+<div class="d-flex justify-content-center align-items-start pt-5" style="background-color: #f8f9fa; min-height: 100vh;">
+  <div class="card shadow p-4 rounded" style="width: 100%; max-width: 500px; font-size: 0.9rem;">
 
-<%= form_with model: @assign_course, local: true do |f| %>
-  <div>
-    <%= f.label :course_id, "Select Course" %><br>
-    <%= f.select :course_id, @courses.map { |c| [c.title, c.course_id] }, prompt: "Choose a course" %>
+    <h4 class="text-center mb-4 fw-bold" style="color: #343a40;">Assign Course to Instructor</h4>
+
+    <%= form_with model: @assign_course, local: true do |f| %>
+      
+      <div class="mb-3">
+        <%= f.label :course_id, "Select Course", class: "form-label fw-semibold" %>
+        <%= f.select :course_id, @courses.map { |c| [c.title, c.course_id] }, { prompt: "Choose a course" }, class: "form-select" %>
+      </div>
+
+      <div class="mb-3">
+        <%= f.label :batch_number, "Select Instructor", class: "form-label fw-semibold" %>
+        <%= f.select :batch_number, 
+            @instructors.map { |i| ["#{i.first_name} #{i.last_name} (#{i.batch_number})", i.batch_number] }, 
+            { prompt: "Choose an instructor" }, class: "form-select" %>
+      
+      
+      </div>
+        <div class="mb-3">
+        <%= f.label :semester_id, "Select Semester" %>
+        <%= f.collection_select :semester_id, @semesters, :id, :title, prompt: "Choose a semester", class: "form-control" %>
+      </div>
+
+      
+      <div class="d-grid mt-3">
+        <%= f.submit "Assign Course", class: "btn btn-primary rounded" %>
+      </div>
+
+    <% end %>
+
   </div>
-
- <div>
-  <%= f.label :batch_number, "Select Instructor" %><br>
-  <%= f.select :batch_number, 
-      @instructors.map { |i| ["#{i.first_name} #{i.last_name} (#{i.batch_number})", i.batch_number] }, 
-      prompt: "Choose an instructor" %>
 </div>
 
-
-  
-
-  <div>
-    <%= f.submit "Assign Course" %>
-  </div>
-<% end %>
-
 <script>
-  // Optional: Auto-fill batch number when instructor is selected
   document.addEventListener("DOMContentLoaded", function() {
-    const instructorSelect = document.querySelector("#assign_course_instructor_batch");
-    const batchNumberField = document.querySelector("#assign_course_batch_number");
-
-    instructorSelect.addEventListener("change", function() {
-      const selectedInstructor = <%= raw @instructors.map { |i| {id: i.user_id, batch: i.batch_number} }.to_json %>;
-      const found = selectedInstructor.find(ins => ins.id == instructorSelect.value);
-      batchNumberField.value = found ? found.batch : "";
-    });
+    const instructorSelect = document.querySelector("#assign_course_batch_number");
+    // Optional JS for auto-fill if needed
   });
 </script>

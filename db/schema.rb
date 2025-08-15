@@ -10,12 +10,24 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_08_13_103643) do
+ActiveRecord::Schema[8.0].define(version: 2025_08_15_111640) do
   create_table "assign_courses", force: :cascade do |t|
     t.string "course_id"
     t.string "batch_number"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "semester_id"
+  end
+
+  create_table "course_enrollments", force: :cascade do |t|
+    t.integer "student_info_id", null: false
+    t.integer "course_id", null: false
+    t.integer "semester_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["course_id"], name: "index_course_enrollments_on_course_id"
+    t.index ["semester_id"], name: "index_course_enrollments_on_semester_id"
+    t.index ["student_info_id"], name: "index_course_enrollments_on_student_info_id"
   end
 
   create_table "courses", force: :cascade do |t|
@@ -25,6 +37,14 @@ ActiveRecord::Schema[8.0].define(version: 2025_08_13_103643) do
     t.string "semester"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+  end
+
+  create_table "fee_paids", force: :cascade do |t|
+    t.integer "semester_id", null: false
+    t.string "registration_number"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["semester_id"], name: "index_fee_paids_on_semester_id"
   end
 
   create_table "instructor_infos", force: :cascade do |t|
@@ -46,6 +66,17 @@ ActiveRecord::Schema[8.0].define(version: 2025_08_13_103643) do
     t.text "body"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+  end
+
+  create_table "semesters", force: :cascade do |t|
+    t.string "title", null: false
+    t.date "start_date", null: false
+    t.date "end_date", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["end_date"], name: "index_semesters_on_end_date", unique: true
+    t.index ["start_date"], name: "index_semesters_on_start_date", unique: true
+    t.index ["title"], name: "index_semesters_on_title", unique: true
   end
 
   create_table "student_infos", force: :cascade do |t|
@@ -74,6 +105,10 @@ ActiveRecord::Schema[8.0].define(version: 2025_08_13_103643) do
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
 
+  add_foreign_key "course_enrollments", "courses"
+  add_foreign_key "course_enrollments", "semesters"
+  add_foreign_key "course_enrollments", "student_infos"
+  add_foreign_key "fee_paids", "semesters"
   add_foreign_key "instructor_infos", "users"
   add_foreign_key "student_infos", "users"
 end

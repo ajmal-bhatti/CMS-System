@@ -1,10 +1,34 @@
 Rails.application.routes.draw do
+  get "course_enrollments/index"
+  get "course_enrollments/new"
+  get "course_enrollments/create"
+  get "course_enrollments/show"
+  get "course_enrollments/edit"
+  get "course_enrollments/update"
+  get "course_enrollments/destroy"
+  get "template/defaults"
+   resources :fee_paids, only: [ :new, :create, :index ] do
+    collection do
+      post :search_student
+    end
+  end
+
+
+  resources :fee_paids
+  resources :course_enrollments
+
+
+  get "semesters/index"
+  get "semesters/show"
+  get "semesters/new"
+  get "semesters/edit"
   get "assign_courses/index"
   get "assign_courses/new"
   get "assign_courses/create"
   resources :instructor_infos
   resources :student_infos
   resources :courses
+  resources :semesters
   resources :assign_courses, only: [ :index, :new, :create ]
   devise_for :users, controllers: { registrations: "users/registrations" }
 

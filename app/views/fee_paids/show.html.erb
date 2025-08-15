@@ -1,0 +1,10 @@
+<p style="color: green"><%= notice %></p>
+
+<%= render @fee_paid %>
+
+<div>
+  <%= link_to "Edit this fee paid", edit_fee_paid_path(@fee_paid) %> |
+  <%= link_to "Back to fee paids", fee_paids_path %>
+
+  <%= button_to "Destroy this fee paid", @fee_paid, method: :delete %>
+</div>

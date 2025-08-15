@@ -1,0 +1,24 @@
+<div class="container mt-4">
+  <h2>Enroll Student in Course</h2>
+
+  <%= form_with model: @enrollment, local: true do |f| %>
+    <div class="mb-3">
+      <%= f.label :student_info_id, "Select Student", class: "form-label" %>
+      <%= f.collection_select :student_info_id, @students, :id, :first_name, { prompt: "Choose Student" }, class: "form-select" %>
+    </div>
+
+    <div class="mb-3">
+      <%= f.label :course_id, "Select Course", class: "form-label" %>
+      <%= f.collection_select :course_id, @courses, :id, :title, { prompt: "Choose Course" }, class: "form-select" %>
+    </div>
+
+    <div class="mb-3">
+      <%= f.label :semester_id, "Select Semester", class: "form-label" %>
+      <%= f.collection_select :semester_id, @semesters, :id, :title, { prompt: "Choose Semester" }, class: "form-select" %>
+    </div>
+
+    <div class="d-grid mt-3">
+      <%= f.submit "Enroll Student", class: "btn btn-primary" %>
+    </div>
+  <% end %>
+</div>

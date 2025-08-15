@@ -1,0 +1,44 @@
+<h1 class="mb-4">Add Fee Payment</h1>
+
+<%= form_with url: search_student_fee_paids_path, method: :post, local: true, class: "mb-4" do %>
+  <div class="mb-3">
+    <%= label_tag :semester_id, "Select Semester", class: "form-label" %>
+    <%= select_tag "fee_paid[semester_id]", 
+        options_from_collection_for_select(@semesters, :id, :title, params.dig(:fee_paid, :semester_id)), 
+        prompt: "Choose Semester", class: "form-select" %>
+  </div>
+
+  <div class="mb-3">
+    <%= label_tag :registration_number, "Registration Number", class: "form-label" %>
+    <%= text_field_tag :registration_number, params[:registration_number], class: "form-control" %>
+  </div>
+
+  <%= submit_tag "Search Student", class: "btn btn-primary" %>
+<% end %>
+
+<% if @student %>
+  <h3 class="mt-4">Student Details</h3>
+  <ul class="list-group mb-3">
+    <li class="list-group-item"><strong>First Name:</strong> <%= @student.first_name %></li>
+    <li class="list-group-item"><strong>Last Name:</strong> <%= @student.last_name %></li>
+    <li class="list-group-item"><strong>Address:</strong> <%= @student.address %></li>
+  </ul>
+
+  <% if @fee_paid_exists %>
+    <div class="alert alert-warning">This student has already paid for the selected semester.</div>
+  <% elsif @fee_paid %>
+    <%= form_with model: @fee_paid, url: fee_paids_path, method: :post, local: true do |f| %>
+      <%= f.hidden_field :semester_id, value: @fee_paid.semester_id || params.dig(:fee_paid, :semester_id) %>
+      <%= f.hidden_field :registration_number, value: @student.registration_no %>
+      <%= f.submit "Mark as Paid", class: "btn btn-success" %>
+    <% end %>
+  <% end %>
+<% end %>
+
+<% if flash[:alert] %>
+  <div class="alert alert-danger mt-3"><%= flash[:alert] %></div>
+<% end %>
+
+<% if flash[:success] %>
+  <div class="alert alert-success mt-3"><%= flash[:success] %></div>
+<% end %>

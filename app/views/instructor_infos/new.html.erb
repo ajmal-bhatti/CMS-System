@@ -1,14 +1,10 @@
 <% content_for :title, "New instructor info" %>
 
-<h1>New instructor info</h1>
 
 <%= form_with model: @instructor_info, url: instructor_infos_path(user_id: @user.id), local: true do |f| %>
   <%= render "form", f: f, instructor_info: @instructor_info %>
-  <%= f.submit "Save" %>
+ 
 <% end %>
 
 <br>
 
-<div>
-  <%= link_to "Back to instructor infos", instructor_infos_path %>
-</div>

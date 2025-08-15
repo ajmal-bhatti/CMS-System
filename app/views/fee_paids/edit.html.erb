@@ -1,0 +1,12 @@
+<% content_for :title, "Editing fee paid" %>
+
+<h1>Editing fee paid</h1>
+
+<%= render "form", fee_paid: @fee_paid %>
+
+<br>
+
+<div>
+  <%= link_to "Show this fee paid", @fee_paid %> |
+  <%= link_to "Back to fee paids", fee_paids_path %>
+</div>

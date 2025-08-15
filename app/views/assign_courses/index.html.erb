@@ -1,23 +1,30 @@
-<h1>Assigned Courses</h1>
+<div class="container mt-5">
+  <h1 class="mb-4 text-center text-primary">Assigned Courses</h1>
 
-<table border="1">
-  <thead>
-    <tr>
-      <th>Course ID</th>
-      <th>Course Title</th>
-      <th>Instructor</th>
-      <th>Batch Number</th>
-    </tr>
-  </thead>
-  <tbody>
-    <% @assign_courses.each do |ac| %>
-      <tr>
-        <td><%= ac.course_id %></td>
-        <td><%= Course.find_by(course_id: ac.course_id)&.title %></td>
-        <td><%= ac.batch_number%></td>
-      </tr>
-    <% end %>
-  </tbody>
-</table>
-
-<%= link_to "Assign New Course", new_assign_course_path %>
+  <% if @assign_courses.any? %>
+    <div class="table-responsive">
+      <table class="table table-striped table-hover shadow-sm">
+        <thead class="table-dark">
+          <tr>
+            <th scope="col">Course ID</th>
+            <th scope="col">Course Title</th>
+            <th scope="col">Instructor Batch</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @assign_courses.each do |ac| %>
+            <tr>
+              <td><%= ac.course_id %></td>
+              <td><%= Course.find_by(course_id: ac.course_id)&.title || "N/A" %></td>
+              <td><%= ac.batch_number %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% else %>
+    <div class="alert alert-warning text-center">
+      No assigned courses found for your account.
+    </div>
+  <% end %>
+</div>

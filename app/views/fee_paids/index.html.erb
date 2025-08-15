@@ -1,0 +1,16 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Fee paids" %>
+
+<h1>Fee paids</h1>
+
+<div id="fee_paids">
+  <% @fee_paids.each do |fee_paid| %>
+    <%= render fee_paid %>
+    <p>
+      <%= link_to "Show this fee paid", fee_paid %>
+    </p>
+  <% end %>
+</div>
+
+<%= link_to "New fee paid", new_fee_paid_path %>

@@ -1,0 +1,22 @@
+<div class="container mt-4">
+  <h2>Enrolled Students</h2>
+
+  <table class="table table-bordered table-striped">
+    <thead>
+      <tr>
+        <th>Student</th>
+        <th>Course</th>
+        <th>Semester</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @enrollments.each do |enroll| %>
+        <tr>
+          <td><%= enroll.student_info.first_name %> <%= enroll.student_info.last_name %></td>
+          <td><%= enroll.course.title %></td>
+          <td><%= enroll.semester.title %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

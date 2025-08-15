@@ -1,52 +1,72 @@
-<%= form_with(model: instructor_info) do |form| %>
-  <% if instructor_info.errors.any? %>
-    <div style="color: red">
-      <h2><%= pluralize(instructor_info.errors.count, "error") %> prohibited this instructor_info from being saved:</h2>
+<!-- app/views/admin/instructors/_form.html.erb -->
 
-      <ul>
-        <% instructor_info.errors.each do |error| %>
-          <li><%= error.full_message %></li>
+<div class="d-flex justify-content-center align-items-start pt-5" style="background-color: #f8f9fa; min-height: 100vh; font-size: 0.9rem;">
+  <div class="card shadow-sm rounded mx-auto" style="max-width: 600px; width: 90%;">
+
+    <div class="card-body p-4">
+
+      <h4 class="text-center mb-4 fw-bold text-dark">
+        <%= instructor_info.new_record? ? "New Instructor" : "Edit Instructor" %>
+      </h4>
+
+      <%= form_with(model: instructor_info, local: true) do |form| %>
+
+        <% if instructor_info.errors.any? %>
+          <div class="alert alert-danger">
+            <h6><%= pluralize(instructor_info.errors.count, "error") %> prohibited this instructor from being saved:</h6>
+            <ul class="mb-0">
+              <% instructor_info.errors.full_messages.each do |msg| %>
+                <li><%= msg %></li>
+              <% end %>
+            </ul>
+          </div>
         <% end %>
-      </ul>
+
+        <div class="mb-3">
+          <%= form.label :first_name, "First Name", class: "form-label fw-semibold" %>
+          <%= form.text_field :first_name, class: "form-control", placeholder: "Enter First Name" %>
+        </div>
+
+        <div class="mb-3">
+          <%= form.label :last_name, "Last Name", class: "form-label fw-semibold" %>
+          <%= form.text_field :last_name, class: "form-control", placeholder: "Enter Last Name" %>
+        </div>
+
+        <div class="mb-3">
+          <%= form.label :phone, "Phone", class: "form-label fw-semibold" %>
+          <%= form.text_field :phone, class: "form-control", placeholder: "Enter Phone Number" %>
+        </div>
+
+        <div class="mb-3">
+          <%= form.label :address, "Address", class: "form-label fw-semibold" %>
+          <%= form.text_field :address, class: "form-control", placeholder: "Enter Address" %>
+        </div>
+
+        <div class="mb-3">
+          <%= form.label :department, "Department", class: "form-label fw-semibold" %>
+          <%= form.select :department, 
+                options_for_select([
+                  ['Computer Science', 'CS'],
+                  ['Electrical Engineering', 'EE'],
+                  ['Mechanical Engineering', 'ME'],
+                  ['Civil Engineering', 'CE'],
+                  ['Business Administration', 'BA']
+                ], form.object.department), 
+                { prompt: "Select Department" }, 
+                class: "form-select" %>
+        </div>
+
+        <div class="mb-3">
+          <%= form.label :batch_number, "Batch Number", class: "form-label fw-semibold" %>
+          <%= form.text_field :batch_number, class: "form-control", placeholder: "Enter Batch Number" %>
+        </div>
+
+        <div class="d-grid mt-3">
+          <%= form.submit instructor_info.new_record? ? "Create Instructor" : "Update Instructor", class: "btn btn-primary rounded" %>
+        </div>
+
+      <% end %>
+
     </div>
-  <% end %>
-
-  <div>
-    <%= form.label :first_name, style: "display: block" %>
-    <%= form.text_field :first_name %>
   </div>
-
-  <div>
-    <%= form.label :last_name, style: "display: block" %>
-    <%= form.text_field :last_name %>
-  </div>
-
-  <div>
-    <%= form.label :phone, style: "display: block" %>
-    <%= form.text_field :phone %>
-  </div>
-
-  <div>
-    <%= form.label :address, style: "display: block" %>
-    <%= form.text_field :address %>
-  </div>
-
-  <div>
-    <%= form.label :department, style: "display: block" %>
-    <%= form.text_field :department %>
-  </div>
-
-  <div>
-    <%= form.label :batch_number, style: "display: block" %>
-    <%= form.text_field :batch_number %>
-  </div>
-
-  <div>
-    <%= form.label :user_id, style: "display: block" %>
-    <%= form.text_field :user_id %>
-  </div>
-
-  <div>
-    <%= form.submit %>
-  </div>
-<% end %>
+</div>

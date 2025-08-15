@@ -1,36 +1,53 @@
-<%= form_with model: @course, local: true do |f| %>
-  <% if @course.errors.any? %>
-    <div id="error_explanation">
-      <h2><%= pluralize(@course.errors.count, "error") %> prohibited this course from being saved:</h2>
-      <ul>
-        <% @course.errors.full_messages.each do |message| %>
-          <li><%= message %></li>
+<!-- app/views/admin/courses/_form.html.erb -->
+<div style = "background-color: #f8f9fa">
+<div class="container-fluid px-4" style="font-size: 0.9rem;">
+  <div class="card shadow-sm rounded mx-auto" style="max-width: 500px;">
+    <div class="card-body">
+
+      <h4 class="text-center mb-4 fw-bold text-dark">
+        <%= @course.new_record? ? "New Course" : "Edit Course" %>
+      </h4>
+
+      <%= form_with model: @course, local: true do |f| %>
+        
+        <% if @course.errors.any? %>
+          <div class="alert alert-danger">
+            <h6><%= pluralize(@course.errors.count, "error") %> prohibited this course from being saved:</h6>
+            <ul class="mb-0">
+              <% @course.errors.full_messages.each do |message| %>
+                <li><%= message %></li>
+              <% end %>
+            </ul>
+          </div>
         <% end %>
-      </ul>
+
+        <div class="mb-3">
+          <%= f.label :course_id, class: "form-label fw-semibold" %>
+          <%= f.text_field :course_id, class: "form-control", placeholder: "Enter Course ID" %>
+        </div>
+
+        <div class="mb-3">
+          <%= f.label :title, class: "form-label fw-semibold" %>
+          <%= f.text_field :title, class: "form-control", placeholder: "Enter Course Title" %>
+        </div>
+
+        <div class="mb-3">
+          <%= f.label :description, class: "form-label fw-semibold" %>
+          <%= f.text_area :description, class: "form-control", placeholder: "Enter Course Description", rows: 3 %>
+        </div>
+
+        <div class="mb-3">
+          <%= f.label :semester, class: "form-label fw-semibold" %>
+          <%= f.text_field :semester, class: "form-control", placeholder: "Enter Semester" %>
+        </div>
+
+        <div class="d-grid mt-3">
+          <%= f.submit @course.new_record? ? "Create Course" : "Update Course", class: "btn btn-primary rounded" %>
+        </div>
+
+      <% end %>
+
     </div>
-  <% end %>
-
-  <div>
-    <%= f.label :course_id %><span>_id</span><br>
-    <%= f.text_field :course_id %>
   </div>
-
-  <div>
-    <%= f.label :title %><br>
-    <%= f.text_field :title %>
-  </div>
-
-  <div>
-    <%= f.label :description %><br>
-    <%= f.text_area :description %>
-  </div>
-
-  <div>
-    <%= f.label :semester %><br>
-    <%= f.text_field :semester %>
-  </div>
-
-  <div>
-    <%= f.submit %>
-  </div>
-<% end %>
+</div>
+</div>

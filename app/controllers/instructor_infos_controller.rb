@@ -1,4 +1,5 @@
 class InstructorInfosController < ApplicationController
+   layout "admin"
   before_action :set_user
 
   def new

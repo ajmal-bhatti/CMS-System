@@ -1,6 +1,6 @@
 <% content_for :title, "New student info" %>
 
-<h1>New student info</h1>
+
 
 <%= form_with model: @student_info, url: student_infos_path(user_id: @user.id), local: true do |f| %>
   <%= render "form", f: f, student_info: @student_info %>
@@ -9,6 +9,3 @@
 
 <br>
 
-<div>
-  <%= link_to "Back to student infos", student_infos_path %>
-</div>

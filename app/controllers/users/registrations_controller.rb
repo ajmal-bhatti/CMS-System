@@ -1,6 +1,6 @@
 class Users::RegistrationsController < Devise::RegistrationsController
   skip_before_action :require_no_authentication, only: [ :new, :create ], if: :admin_signed_in?
-
+  layout "admin"
   # Allow admin to stay signed in while creating users
   def admin_signed_in?
     user_signed_in? && current_user.admin?
