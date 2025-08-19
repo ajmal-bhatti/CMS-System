@@ -1,12 +1,16 @@
 Rails.application.routes.draw do
-  get "course_enrollments/index"
-  get "course_enrollments/new"
-  get "course_enrollments/create"
-  get "course_enrollments/show"
-  get "course_enrollments/edit"
-  get "course_enrollments/update"
-  get "course_enrollments/destroy"
+  get "results/index"
+  get "results/new"
+  get "results/create"
+  get "results/edit"
+  get "results/update"
+
   get "template/defaults"
+  resources :course_enrollments, only: [ :index, :new, :create, :edit, :update, :destroy ] do
+    collection do
+      get :get_courses_by_semester
+    end
+  end
    resources :fee_paids, only: [ :new, :create, :index ] do
     collection do
       post :search_student
@@ -15,7 +19,19 @@ Rails.application.routes.draw do
 
 
   resources :fee_paids
-  resources :course_enrollments
+  resources :course_enrollments do
+  collection do
+    get :get_courses_by_semester
+  end
+end
+
+
+resources :assign_courses do
+  resources :results
+end
+
+
+  resources :results, only: [ :create, :edit, :update, :index ]
 
 
   get "semesters/index"

@@ -1,0 +1,43 @@
+<div class="container mt-5">
+  <h2 class="mb-4 text-center text-success">
+    Upload Results for <%= @assign_course.course_id %>
+  </h2>
+
+  <%= form_with url: assign_course_results_path(@assign_course), method: :post, local: true do %>
+    <table class="table table-bordered table-striped shadow-sm">
+      <thead class="table-dark">
+        <tr>
+          <th>Student ID</th>
+          <th>Student Name</th>
+          <th>Obtained Marks</th>
+          <th>Total Marks</th>
+        </tr>
+      </thead>
+      <tbody>
+  <% @enrollments.each do |enrollment| %>
+    <% existing_result = @existing_results[enrollment.id] %>
+    <tr>
+      <td><%= enrollment.student_info.registration_no %></td>
+      <td><%= enrollment.student_info.first_name %></td>
+      <td>
+        <%= number_field_tag "results[#{enrollment.id}][obtained_marks]",
+                             existing_result&.obtained_marks,
+                             class: "form-control", min: 0 %>
+      </td>
+      <td>
+        <%= number_field_tag "results[#{enrollment.id}][total_marks]",
+                             existing_result&.total_marks,
+                             class: "form-control", min: 0 %>
+      </td>
+    </tr>
+  <% end %>
+</tbody>
+
+    </table>
+
+    <div class="text-center mt-3">
+      <%= submit_tag "Save Results", class: "btn btn-lg btn-success px-5" %>
+      <%= link_to "Back", assign_courses_path, class: "btn btn-lg btn-secondary ms-2" %>
+    </div>
+  <% end %>
+</div>

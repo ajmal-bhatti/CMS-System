@@ -1,30 +1,58 @@
 <div class="container mt-5">
   <h1 class="mb-4 text-center text-primary">Assigned Courses</h1>
 
-  <% if @assign_courses.any? %>
-    <div class="table-responsive">
+  <% if @semesters.present? && @semesters.any? %>
+
+    <div class="mb-3">
+      <%= form_with url: assign_courses_path, method: :get, local: true do |f| %>
+        <div class="row">
+          <div class="col-md-6">
+            <%= f.label :semester_id, "Select Semester", class: "form-label fw-bold" %>
+            <%= f.select :semester_id,
+                options_from_collection_for_select(@semesters, :id, :title, @selected_semester),
+                { include_blank: "Choose Semester" },
+                class: "form-select",
+                onchange: "this.form.submit();" %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  <% end %>
+
+  <% if @assign_courses.present? && @assign_courses.any? %>
+    <div class="table-responsive mt-4">
       <table class="table table-striped table-hover shadow-sm">
         <thead class="table-dark">
           <tr>
             <th scope="col">Course ID</th>
             <th scope="col">Course Title</th>
-            <th scope="col">Instructor Batch</th>
+            <th scope="col">Batch</th>
+            <th scope="col">Semester</th>
+            <th scope="col">Upload Result</th>
           </tr>
         </thead>
         <tbody>
-          <% @assign_courses.each do |ac| %>
-            <tr>
-              <td><%= ac.course_id %></td>
-              <td><%= Course.find_by(course_id: ac.course_id)&.title || "N/A" %></td>
-              <td><%= ac.batch_number %></td>
-            </tr>
-          <% end %>
-        </tbody>
+  <% @assign_courses.each do |ac| %>
+    <tr>
+      <td><%= ac.course_id %></td>
+      <td><%= Course.find_by(id: ac.course_id)&.title || "N/A" %></td>
+      <td><%= ac.batch_number %></td>
+      <td><%= Semester.find_by(id: ac.semester_id)&.title || "N/A" %></td>
+      <td>
+        <%= link_to "Upload Result",
+                    new_assign_course_result_path(ac),
+             
+          class: "btn btn-sm btn-primary" %>
+      </td>
+    </tr>
+  <% end %>
+</tbody>
+
       </table>
     </div>
-  <% else %>
-    <div class="alert alert-warning text-center">
-      No assigned courses found for your account.
+  <% elsif @selected_semester.present? %>
+    <div class="alert alert-warning text-center mt-3">
+      No assigned courses found for the selected semester.
     </div>
   <% end %>
 </div>

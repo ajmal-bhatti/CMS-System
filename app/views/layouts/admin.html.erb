@@ -58,10 +58,11 @@
     <h4 class="text-center mb-4">Admin Panel</h4>
     <%= link_to "🏠 Dashboard", admin_dashboard_path, class: "sidebar-link" %>
     <%= link_to "👩‍🎓 Add Member", new_user_registration_path, class: "sidebar-link" %>
+    <%= link_to "⏳Add Semester", new_semester_path, class: "sidebar-link" %>
     <%= link_to "📚 Create Courses", new_course_path, class: "sidebar-link" %>
     <%= link_to "📚 Assign Courses", new_assign_course_path, class: "sidebar-link" %>
     <a href="#">📊 Student Performance</a>
-    <a href="#">💳 Fee Paid</a>
+    <%= link_to "💳 Fee Paid", new_fee_paid_path, class: "sidebar-link" %>
     <div class="logout">
       <%= button_to '🚪 Logout', destroy_user_session_path, method: :delete, class: "btn btn-danger w-100", data: { confirm: 'Are you sure you want to log out?' } %>
     </div>

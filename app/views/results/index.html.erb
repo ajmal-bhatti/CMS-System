@@ -1,0 +1,43 @@
+<h1>My Results</h1>
+
+<%= form_with url: results_path, method: :get, local: true do %>
+  <div class="form-group">
+    <%= label_tag :semester_id, "Select Semester" %>
+    <%= select_tag :semester_id,
+          options_from_collection_for_select(@semesters, :id, :title, params[:semester_id]),
+          prompt: "Choose a semester",
+          class: "form-control",
+          onchange: "this.form.submit();" %>
+  </div>
+<% end %>
+
+<hr>
+
+<% if params[:semester_id].present? %>
+  <h3>Results for <%= Semester.find(params[:semester_id]).title %></h3>
+
+  <% if @results.any? %>
+    <table class="table table-bordered">
+      <thead>
+        <tr>
+          <th>Course</th>
+            <th>Instructor</th>
+          <th>Obtained Marks</th>
+          <th>Total Marks</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @results.each do |result| %>
+          <tr>
+            <td><%= result.course_enrollment.assign_course.course_id %></td>
+            <td><%= result.course_enrollment.assign_course.instructor_info.first_name %></td>       
+            <td><%= result.obtained_marks %></td>
+            <td><%= result.total_marks %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  <% else %>
+    <p>No results found for this semester.</p>
+  <% end %>
+<% end %>

@@ -1,22 +1,50 @@
 <div class="container mt-4">
-  <h2>Enrolled Students</h2>
+  <h2>Your Course Enrollments</h2>
 
-  <table class="table table-bordered table-striped">
-    <thead>
-      <tr>
-        <th>Student</th>
-        <th>Course</th>
-        <th>Semester</th>
-      </tr>
-    </thead>
-    <tbody>
-      <% @enrollments.each do |enroll| %>
-        <tr>
-          <td><%= enroll.student_info.first_name %> <%= enroll.student_info.last_name %></td>
-          <td><%= enroll.course.title %></td>
-          <td><%= enroll.semester.title %></td>
-        </tr>
-      <% end %>
-    </tbody>
-  </table>
+  <!-- Semester Dropdown -->
+  <%= form_with url: course_enrollments_path, method: :get, local: true, class: "mb-3" do %>
+    <div class="form-group">
+      <label for="semester_id">Select Semester</label>
+      <%= select_tag :semester_id,
+          options_from_collection_for_select(@semesters, :id, :title, @selected_semester_id),
+          prompt: "Choose Semester",
+          class: "form-control",
+          onchange: "this.form.submit();" %>
+    </div>
+  <% end %>
+
+  <% if @selected_semester_id.present? %>
+    <% if @enrollments.any? %>
+      <table class="table table-bordered table-striped mt-3">
+        <thead>
+          <tr>
+            <th>Course</th>
+            <th>Instructor</th>
+            <th>Semester</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @enrollments.each do |enroll| %>
+            <tr>
+              <td><%= enroll.assign_course.course&.title %></td>
+              <td><%= enroll.assign_course.instructor_info&.first_name %></td>
+              <td><%= enroll.assign_course.semester.title %></td>
+              <td>
+               <%= link_to "Unregister",
+            course_enrollment_path(enroll.id),
+            method: :delete,
+            data: { confirm: "Are you sure you want to unregister?" },
+            class: "btn btn-danger btn-sm" %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    <% else %>
+      <p class="alert alert-warning mt-3">You have not enrolled in any courses for this semester.</p>
+    <% end %>
+  <% else %>
+    <p class="alert alert-info mt-3">Please select a semester to view your enrolled courses.</p>
+  <% end %>
 </div>

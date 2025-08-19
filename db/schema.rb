@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_08_15_111640) do
+ActiveRecord::Schema[8.0].define(version: 2025_08_18_095645) do
   create_table "assign_courses", force: :cascade do |t|
     t.string "course_id"
     t.string "batch_number"
@@ -21,12 +21,10 @@ ActiveRecord::Schema[8.0].define(version: 2025_08_15_111640) do
 
   create_table "course_enrollments", force: :cascade do |t|
     t.integer "student_info_id", null: false
-    t.integer "course_id", null: false
-    t.integer "semester_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.index ["course_id"], name: "index_course_enrollments_on_course_id"
-    t.index ["semester_id"], name: "index_course_enrollments_on_semester_id"
+    t.integer "assign_course_id", null: false
+    t.index ["assign_course_id"], name: "index_course_enrollments_on_assign_course_id"
     t.index ["student_info_id"], name: "index_course_enrollments_on_student_info_id"
   end
 
@@ -68,6 +66,14 @@ ActiveRecord::Schema[8.0].define(version: 2025_08_15_111640) do
     t.datetime "updated_at", null: false
   end
 
+  create_table "results", force: :cascade do |t|
+    t.integer "enrollment_id"
+    t.integer "obtained_marks"
+    t.integer "total_marks"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
   create_table "semesters", force: :cascade do |t|
     t.string "title", null: false
     t.date "start_date", null: false
@@ -105,8 +111,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_08_15_111640) do
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
 
-  add_foreign_key "course_enrollments", "courses"
-  add_foreign_key "course_enrollments", "semesters"
+  add_foreign_key "course_enrollments", "assign_courses"
   add_foreign_key "course_enrollments", "student_infos"
   add_foreign_key "fee_paids", "semesters"
   add_foreign_key "instructor_infos", "users"

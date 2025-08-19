@@ -1,18 +1,27 @@
 class AssignCoursesController < ApplicationController
-   layout "admin"
-   layout "instructor", only: [ :index ]
+     layout :set_layout
+
   def index
-  instructor = InstructorInfo.find_by(user_id: current_user.id)
+    instructor = InstructorInfo.find_by(user_id: current_user.id)
 
-  if instructor
+    @semesters = Semester.all
+    @selected_semester = params[:semester_id]
 
-    @assign_courses = AssignCourse.where(batch_number: instructor.batch_number)
-  else
-
-    @assign_courses = AssignCourse.none
-    flash[:alert] = "No instructor record found for current user."
+    if instructor
+      if @selected_semester.present?
+        @assign_courses = AssignCourse.where(
+          batch_number: instructor.batch_number,
+          semester_id: @selected_semester
+        )
+      else
+        @assign_courses = []
+      end
+    else
+      @assign_courses = []
+      flash[:alert] = "No instructor record found for current user."
+    end
   end
-end
+
   def new
     @assign_course = AssignCourse.new
     @courses = Course.all
@@ -43,5 +52,15 @@ end
 
   def assign_course_params
     params.require(:assign_course).permit(:course_id, :batch_number, :semester_id)
+  end
+  def set_layout
+    case action_name
+    when "index"
+      "instructor"
+    when "new", "create"
+      "admin"
+    else
+      "application"
+    end
   end
 end
