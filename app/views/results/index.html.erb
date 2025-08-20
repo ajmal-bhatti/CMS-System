@@ -29,7 +29,10 @@
       <tbody>
         <% @results.each do |result| %>
           <tr>
-            <td><%= result.course_enrollment.assign_course.course_id %></td>
+             <td>
+                  <% course = Course.find_by(id: result.course_enrollment.assign_course.course_id) %>
+                  <%= course&.title || "N/A" %>
+             </td>
             <td><%= result.course_enrollment.assign_course.instructor_info.first_name %></td>       
             <td><%= result.obtained_marks %></td>
             <td><%= result.total_marks %></td>

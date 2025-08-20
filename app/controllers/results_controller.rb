@@ -14,6 +14,7 @@ def index
   @results = []
 
 
+
   if params[:semester_id].present?
     student_info = current_user.student_info
 
@@ -41,7 +42,7 @@ end
       )
 
       if result.save
-        flash[:success] = "Result for enrollment #{enrollment_id} saved successfully."
+
       else
         flash[:error] = "Error saving result for enrollment #{enrollment_id}: #{result.errors.full_messages.join(', ')}"
         return redirect_to new_assign_course_result_path(@assign_course)

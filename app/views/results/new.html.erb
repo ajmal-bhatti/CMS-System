@@ -1,6 +1,7 @@
 <div class="container mt-5">
   <h2 class="mb-4 text-center text-success">
-    Upload Results for <%= @assign_course.course_id %>
+    Upload Results for <% course = Course.find_by(id: @assign_course.course_id) %>
+                  <%= course&.title || "N/A" %>
   </h2>
 
   <%= form_with url: assign_course_results_path(@assign_course), method: :post, local: true do %>
@@ -8,6 +9,9 @@
       <thead class="table-dark">
         <tr>
           <th>Student ID</th>
+          <th>Batch Number</th>
+          <th>Instructor Name</th>
+          <th>Semester</th>
           <th>Student Name</th>
           <th>Obtained Marks</th>
           <th>Total Marks</th>
@@ -18,7 +22,10 @@
     <% existing_result = @existing_results[enrollment.id] %>
     <tr>
       <td><%= enrollment.student_info.registration_no %></td>
-      <td><%= enrollment.student_info.first_name %></td>
+      <td><%= enrollment.assign_course.instructor_info.batch_number %></td>
+      <td><%="#{enrollment.assign_course.instructor_info.first_name} #{enrollment.assign_course.instructor_info.last_name}" %></td>
+      <td><%= enrollment.assign_course.semester.title%></td>      
+      <td><%="#{enrollment.student_info.first_name} #{enrollment.student_info.last_name}" %></td>
       <td>
         <%= number_field_tag "results[#{enrollment.id}][obtained_marks]",
                              existing_result&.obtained_marks,

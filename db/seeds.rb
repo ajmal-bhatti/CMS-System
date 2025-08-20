@@ -12,15 +12,3 @@ User.create!(
   password: "password",
   role: "admin"
 )
-
-User.create!(
-  email: "teacher@gmail.com",
-  password: "password",
-  role: "instructor"
-)
-
-User.create!(
-  email: "student@gmail.com",
-  password: "passwords",
-  role: "student"
-)

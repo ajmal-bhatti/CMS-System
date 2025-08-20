@@ -21,24 +21,27 @@
             <th>Course</th>
             <th>Instructor</th>
             <th>Semester</th>
-            <th>Action</th>
+            <%# <th>Action</th> %>
           </tr>
         </thead>
         <tbody>
           <% @enrollments.each do |enroll| %>
             <tr>
-              <td><%= enroll.assign_course.course&.title %></td>
+              <td>
+                  <% course = Course.find_by(id: enroll.assign_course.course_id) %>
+                  <%= course&.title || "N/A" %>
+             </td>
               <td><%= enroll.assign_course.instructor_info&.first_name %></td>
               <td><%= enroll.assign_course.semester.title %></td>
               <td>
-               <%= link_to "Unregister",
+               <%# <%= link_to "Unregister",
             course_enrollment_path(enroll.id),
             method: :delete,
             data: { confirm: "Are you sure you want to unregister?" },
             class: "btn btn-danger btn-sm" %>
               </td>
             </tr>
-          <% end %>
+          <% end %> 
         </tbody>
       </table>
     <% else %>

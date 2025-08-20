@@ -16,6 +16,7 @@ class CourseEnrollmentsController < ApplicationController
                        .includes(assign_course: [ :course, :semester, :instructor_info ])
                        .where(student_info_id: current_user.student_info.id,
                               assign_courses: { semester_id: @selected_semester_id })
+
     else
       @enrollments = []
     end
@@ -27,19 +28,8 @@ class CourseEnrollmentsController < ApplicationController
   end
 
   def get_courses_by_semester
-    semester_id = params[:semester_id]
-    assign_courses = AssignCourse.includes(:course, :instructor_info)
-                                 .where(semester_id: semester_id)
-
-    courses_data = assign_courses.map do |ac|
-      {
-        id: ac.id,
-        course_title: ac.course&.title || "N/A",
-        instructor_name: "#{ac.instructor_info&.first_name} #{ac.instructor_info&.last_name}".strip.presence || "N/A"
-      }
-    end
-
-    render json: courses_data
+   courses_data = CourseFetcherService.new(params[:semester_id]).fetch_courses
+  render json: courses_data
   end
 
   def create
@@ -72,6 +62,7 @@ class CourseEnrollmentsController < ApplicationController
                   notice: "Course enrollment successful."
     else
       @semesters = Semester.all
+      flash.now[:alert] = @enrollment.errors.full_messages.to_sentence
       render :new, status: :unprocessable_content # fixed deprecation warning
     end
   end
@@ -87,7 +78,7 @@ class CourseEnrollmentsController < ApplicationController
       redirect_to course_enrollments_path, alert: "You are not authorized to unregister this course."
     end
   end
-
+  @courses = Course.all.index_by(&:id)
   private
 
   def enrollment_params
