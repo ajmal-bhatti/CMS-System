@@ -33,13 +33,12 @@
              </td>
               <td><%= enroll.assign_course.instructor_info&.first_name %></td>
               <td><%= enroll.assign_course.semester.title %></td>
-              <td>
+            <%# <td>
                <%# <%= link_to "Unregister",
             course_enrollment_path(enroll.id),
             method: :delete,
             data: { confirm: "Are you sure you want to unregister?" },
             class: "btn btn-danger btn-sm" %>
-              </td>
             </tr>
           <% end %> 
         </tbody>

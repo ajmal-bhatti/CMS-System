@@ -22,6 +22,7 @@ class FeePaidsController < ApplicationController
   def new
     @fee_paid = FeePaid.new
     @semesters = Semester.all
+   authorize @fee_paid
   end
 
   def destroy

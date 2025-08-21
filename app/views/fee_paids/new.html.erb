@@ -1,44 +1,61 @@
-<h1 class="mb-4">Add Fee Payment</h1>
-
-<%= form_with url: search_student_fee_paids_path, method: :post, local: true, class: "mb-4" do %>
-  <div class="mb-3">
-    <%= label_tag :semester_id, "Select Semester", class: "form-label" %>
-    <%= select_tag "fee_paid[semester_id]", 
-        options_from_collection_for_select(@semesters, :id, :title, params.dig(:fee_paid, :semester_id)), 
-        prompt: "Choose Semester", class: "form-select" %>
+<div class="container mt-5">
+  <!-- Page Title -->
+  <div class="text-center mb-5">
+    <h1 class="fw-bold  striped-heading">Add Fee Payment</h1>
+    <p class="text-muted">Search student by semester & registration number</p>
   </div>
 
-  <div class="mb-3">
-    <%= label_tag :registration_number, "Registration Number", class: "form-label" %>
-    <%= text_field_tag :registration_number, params[:registration_number], class: "form-control" %>
+  <!-- Search Form -->
+  <div class="card shadow-sm border-0 mb-4">
+    <div class="card-body">
+      <%= form_with url: search_student_fee_paids_path, method: :post, local: true, class: "row g-3" do %>
+        <div class="col-md-6">
+          <%= label_tag :semester_id, "Select Semester", class: "form-label fw-semibold" %>
+          <%= select_tag "fee_paid[semester_id]", 
+              options_from_collection_for_select(@semesters, :id, :title, params.dig(:fee_paid, :semester_id)), 
+              prompt: "Choose Semester", class: "form-select" %>
+        </div>
+
+        <div class="col-md-6">
+          <%= label_tag :registration_number, "Registration Number", class: "form-label fw-semibold" %>
+          <%= text_field_tag :registration_number, params[:registration_number], placeholder: "Enter Reg. No", class: "form-control" %>
+        </div>
+
+        <div class="col-12 text-center">
+          <%= submit_tag "🔍 Search Student", class: "btn btn-lg btn-primary px-5 mt-3" %>
+        </div>
+      <% end %>
+    </div>
   </div>
 
-  <%= submit_tag "Search Student", class: "btn btn-primary" %>
-<% end %>
+  <% if @student %>
+    <!-- Student Info -->
+    <div class="card shadow-sm border-0 mb-4 striped">
+      <div class="card-header  text-white fw-bold ">
+        <h5 class="mb-0 striped-heading">Student Information</h5>
+      </div>
+      <ul class="list-group list-group-flush">
+        <li class="list-group-item"><strong>First Name:</strong> <%= @student.first_name %></li>
+        <li class="list-group-item"><strong>Last Name:</strong> <%= @student.last_name %></li>
+        <li class="list-group-item"><strong>Address:</strong> <%= @student.address %></li>
+      </ul>
+    </div>
 
-<% if @student %>
-  <h3 class="mt-4">Student Details</h3>
-  <ul class="list-group mb-3">
-    <li class="list-group-item"><strong>First Name:</strong> <%= @student.first_name %></li>
-    <li class="list-group-item"><strong>Last Name:</strong> <%= @student.last_name %></li>
-    <li class="list-group-item"><strong>Address:</strong> <%= @student.address %></li>
-  </ul>
-
-  <% if @fee_paid_exists %>
-    <div class="alert alert-warning">This student has already paid for the selected semester.</div>
-  <% elsif @fee_paid %>
-    <%= form_with model: @fee_paid, url: fee_paids_path, method: :post, local: true do |f| %>
-      <%= f.hidden_field :semester_id, value: @fee_paid.semester_id || params.dig(:fee_paid, :semester_id) %>
-      <%= f.hidden_field :registration_number, value: @student.registration_no %>
-      <%= f.submit "Mark as Paid", class: "btn btn-success" %>
+    <!-- Fee Payment Section -->
+    <% if @fee_paid_exists %>
+      <div class="alert alert-warning text-center shadow-sm">
+        ⚠️ This student has already paid for the selected semester.
+      </div>
+    <% elsif @fee_paid %>
+      <div class="text-center">
+        <%= form_with model: @fee_paid, url: fee_paids_path, method: :post, local: true do |f| %>
+          <%= f.hidden_field :semester_id, value: @fee_paid.semester_id || params.dig(:fee_paid, :semester_id) %>
+          <%= f.hidden_field :registration_number, value: @student.registration_no %>
+          <%= f.submit "💳 Mark as Paid", class: "btn btn-lg btn-success px-5" %>
+        <% end %>
+      </div>
     <% end %>
   <% end %>
-<% end %>
 
-<% if flash[:alert] %>
-  <div class="alert alert-danger mt-3"><%= flash[:alert] %></div>
-<% end %>
 
-<% if flash[:success] %>
-  <div class="alert alert-success mt-3"><%= flash[:success] %></div>
-<% end %>
+</div>

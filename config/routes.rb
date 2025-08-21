@@ -4,7 +4,6 @@ Rails.application.routes.draw do
   get "results/create"
   get "results/edit"
   get "results/update"
-
   get "template/defaults"
   resources :course_enrollments, only: [ :index, :new, :create, :edit, :update, :destroy ] do
     collection do

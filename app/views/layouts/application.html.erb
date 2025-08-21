@@ -26,7 +26,7 @@
 
     <!-- Flash Alerts -->
     <% flash.each do |type, message| %>
-  <div class="alert alert-<%= type == 'success' ? 'success' : 'danger' %> alert-dismissible fade show position-fixed top-50 start-50 translate-middle" role="alert" style="z-index: 1050; min-width: 300px; text-align: center;">
+  <div class="alert alert-<%= type == 'success' ? 'success' : 'danger' %> alert-dismissible fade show position-fixed top-10 start-50 translate-middle" role="alert" style="z-index: 1050; min-width: 300px; text-align: center;">
     <%= message %>
     <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
   </div>

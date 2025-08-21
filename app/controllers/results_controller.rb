@@ -5,9 +5,10 @@ class ResultsController < ApplicationController
   def new
     # Get all enrollments for this course
     @enrollments = CourseEnrollment.includes(:student_info).where(assign_course_id: @assign_course.id)
-
+    @result = Result.new  
     # Fetch existing results for this course (map by enrollment_id for quick lookup)
     @existing_results = Result.where(enrollment_id: @enrollments.pluck(:id)).index_by(&:enrollment_id)
+    authorize @result
   end
 def index
   @semesters = Semester.all
@@ -48,8 +49,8 @@ end
         return redirect_to new_assign_course_result_path(@assign_course)
       end
     end
-
-    redirect_to assign_courses_path, notice: "Results uploaded successfully!"
+    flash[:success] = "Results saved successfully."
+    redirect_to assign_courses_path
   end
 
   private

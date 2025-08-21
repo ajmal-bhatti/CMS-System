@@ -25,6 +25,8 @@ class CourseEnrollmentsController < ApplicationController
   def new
     @semesters = Semester.all
     @enrollment = CourseEnrollment.new
+    @course_enrollment = CourseEnrollment.new
+    authorize @course_enrollment
   end
 
   def get_courses_by_semester
@@ -35,14 +37,15 @@ class CourseEnrollmentsController < ApplicationController
   def create
     student_info = current_user.student_info
     if student_info.nil?
-      redirect_to edit_student_info_path, alert: "Please complete your profile first."
-      return
+      flash[:alert] = "Please complete your profile before enrolling in courses."
+      redirect_to edit_student_info_path and return
     end
 
     assign_course = AssignCourse.find_by(id: enrollment_params[:assign_course_id])
     unless assign_course
-      redirect_to new_course_enrollment_path, alert: "Selected course is invalid."
-      return
+      flash[:alert] = "Invalid course selection."
+      redirect_to new_course_enrollment_path and return
+
     end
 
     fee_record = FeePaid.find_by(
@@ -51,15 +54,16 @@ class CourseEnrollmentsController < ApplicationController
     )
 
     unless fee_record
-      redirect_to new_course_enrollment_path, alert: "You must pay the fee for the selected semester before enrolling in courses."
-      return
+      flash[:alert] = "You must pay the fee for the selected semester before enrolling in courses."
+      redirect_to new_course_enrollment_path and  return
     end
 
     @enrollment = CourseEnrollment.new(enrollment_params.merge(student_info_id: student_info.id))
 
     if @enrollment.save
-      redirect_to course_enrollments_path(semester_id: assign_course.semester_id),
-                  notice: "Course enrollment successful."
+      flash[:success] = "Course registered successfully."
+      redirect_to course_enrollments_path(semester_id: assign_course.semester_id)
+                  
     else
       @semesters = Semester.all
       flash.now[:alert] = @enrollment.errors.full_messages.to_sentence
@@ -72,8 +76,9 @@ class CourseEnrollmentsController < ApplicationController
     if enrollment.student_info_id == current_user.student_info.id
       semester_id = enrollment.assign_course&.semester_id
       enrollment.destroy
-      redirect_to course_enrollments_path(semester_id: semester_id),
-                  notice: "Course unregistered successfully."
+      flash[:success] = "Course unregistered successfully."
+      redirect_to course_enrollments_path(semester_id: semester_id)
+                  
     else
       redirect_to course_enrollments_path, alert: "You are not authorized to unregister this course."
     end

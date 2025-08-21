@@ -10,7 +10,7 @@ class StudentInfosController < ApplicationController
     @student_info = @user.build_student_info(student_info_params)
 
     if @student_info.save
-      flash[:notice] = "Student info saved successfully!"
+      flash[:success] = "Student info saved successfully!"
       redirect_to admin_dashboard_path
     else
       flash.now[:alert] = "Failed to save student info: #{@student_info.errors.full_messages.join(', ')}"
@@ -23,7 +23,8 @@ class StudentInfosController < ApplicationController
   def set_user
     @user = User.find_by(id: params[:user_id])
     unless @user
-      redirect_to admin_dashboard_path, alert: "User not found."
+      flash[:alert] = "User not found."
+      redirect_to admin_dashboard_path
     end
   end
 

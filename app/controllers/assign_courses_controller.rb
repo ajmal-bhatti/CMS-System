@@ -1,6 +1,7 @@
 class AssignCoursesController < ApplicationController
      layout :set_layout
 
+
   def index
     instructor = InstructorInfo.find_by(user_id: current_user.id)
 
@@ -27,6 +28,7 @@ class AssignCoursesController < ApplicationController
     @courses = Course.all
     @instructors = InstructorInfo.all
      @semesters = Semester.all
+      authorize @assign_course
   end
 
   def create

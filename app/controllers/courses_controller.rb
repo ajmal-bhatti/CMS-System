@@ -1,5 +1,6 @@
 class CoursesController < ApplicationController
    layout "admin"
+
   before_action :set_course, only: [ :show, :edit, :update, :destroy ]
 
   def index
@@ -11,12 +12,14 @@ class CoursesController < ApplicationController
 
   def new
     @course = Course.new
+    authorize @course
   end
 
   def create
     @course = Course.new(course_params)
     if @course.save
-      redirect_to admin_dashboard_path, notice: "Course was successfully created."
+      flash[:success] = "Course created successfully."
+      redirect_to admin_dashboard_path
     else
       render :new, status: :unprocessable_entity
     end
@@ -27,7 +30,8 @@ class CoursesController < ApplicationController
 
   def update
     if @course.update(course_params)
-      redirect_to @course, notice: "Course was successfully updated."
+      flash[:success] = "Course updated successfully."
+      redirect_to @course
     else
       render :edit, status: :unprocessable_entity
     end
@@ -35,7 +39,8 @@ class CoursesController < ApplicationController
 
   def destroy
     @course.destroy
-    redirect_to courses_url, notice: "Course was successfully deleted."
+    flash[:success] = "Course deleted successfully."
+    redirect_to courses_url
   end
 
   private

@@ -11,16 +11,24 @@ class SemestersController < ApplicationController
 
   def new
     @semester = Semester.new
+    authorize @semester
   end
 
   def create
     @semester = Semester.new(semester_params)
-    if @semester.save
-      flash[:notice] = "Semester created successfully."
+    if (@semester.end_date.month - @semester.start_date.month) > 5 && @semester.end_date.year != @semester.start_date.year  && @semester.end_date.year < @semester.start_date.year 
+      flash[:alert] = "The semester duration cannot exceed 6 months."
+      return render :new
+    else
+      if @semester.save
+      flash[:success] = "Semester created successfully."
       redirect_to admin_dashboard_path
     else
       render :new
     end
+    end
+    
+    
   end
 
   def edit
@@ -28,7 +36,8 @@ class SemestersController < ApplicationController
 
   def update
     if @semester.update(semester_params)
-      redirect_to semesters_path, notice: "Semester updated successfully."
+      flash[:success] = "Semester Updated Successfully"
+      redirect_to semesters_path
     else
       render :edit
     end
@@ -36,7 +45,8 @@ class SemestersController < ApplicationController
 
   def destroy
     @semester.destroy
-    redirect_to semesters_path, notice: "Semester deleted successfully."
+    flash[:success] = "Semester deleted successfully."
+    redirect_to semesters_path 
   end
 
   private
